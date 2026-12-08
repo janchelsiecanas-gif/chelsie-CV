@@ -1,0 +1,167 @@
+/* Rock Paper Scissors, styled to match Jan Chelsie's pink CV */
+
+:root {
+  --p1: #FF8FAB; --p2: #FAA5BB; --p3: #FFB3C6; --p4: #FFC2D1; --p5: #FFE5EC;
+  --ink: #4A1D30;
+  --muted: #8A5B6E;
+  --deep: #E5527F;
+  --text-pink: #B8305F;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 28px 14px;
+  font-family: "Nunito", system-ui, Arial, sans-serif;
+  color: var(--ink);
+  background-color: var(--p5);
+  background-image:
+    radial-gradient(circle, rgba(255, 143, 171, .38) 1.8px, transparent 2.4px),
+    radial-gradient(circle, rgba(255, 179, 198, .35) 1.4px, transparent 2px);
+  background-size: 22px 22px, 22px 22px;
+  background-position: 0 0, 11px 11px;
+}
+
+/* ruled notebook card */
+.game {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  padding: 34px 28px 30px 44px;
+  text-align: center;
+  background-color: #FFFAFC;
+  background-image: repeating-linear-gradient(transparent 0 31px, rgba(255, 143, 171, .22) 31px 32px);
+  background-position: 0 14px;
+  border: 2px solid var(--ink);
+  border-radius: 8px 22px 22px 8px;
+  box-shadow: 8px 8px 0 var(--p1);
+}
+.game::before { /* margin line */
+  content: "";
+  position: absolute; left: 30px; top: 0; bottom: 0; width: 2px;
+  background: rgba(255, 143, 171, .5);
+}
+.game::after { /* binder holes */
+  content: "";
+  position: absolute; left: 8px; top: 0; bottom: 0; width: 14px;
+  background: radial-gradient(circle, var(--p4) 0 5px, transparent 6px) 0 30px / 14px 64px repeat-y;
+}
+
+.tape {
+  position: absolute; top: -14px; left: 50%; width: 96px; height: 28px; transform: translateX(-50%) rotate(-3deg);
+  background: repeating-linear-gradient(45deg, rgba(255,255,255,.55) 0 6px, rgba(255,255,255,.18) 6px 12px), var(--p3);
+  box-shadow: 0 1px 3px rgba(0,0,0,.15);
+}
+
+.back {
+  position: absolute; top: 16px; left: 46px;
+  font-family: "DM Mono", monospace; font-size: .78rem; letter-spacing: .04em;
+  color: var(--ink); text-decoration: none;
+  padding: 6px 12px; border: 2px solid var(--ink); border-radius: 999px; background: #fff;
+  box-shadow: 2px 2px 0 var(--deep);
+  transition: transform .15s, box-shadow .15s;
+}
+.back:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--deep); }
+
+.stamp {
+  display: inline-block; margin: 38px 0 6px;
+  font-family: "DM Mono", monospace; font-size: .7rem; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--text-pink); border: 1.6px solid var(--p1); border-radius: 6px; padding: 3px 10px; transform: rotate(-2.5deg);
+}
+
+.title {
+  margin: 4px 0 2px;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(2rem, 7vw, 2.9rem);
+  line-height: 1.05;
+  letter-spacing: -.02em;
+}
+.title span { background: linear-gradient(transparent 62%, var(--p4) 62% 92%, transparent 92%); padding: 0 4px; }
+
+.hint { margin: 0 0 18px; font-family: "Caveat", cursive; font-size: 1.5rem; color: var(--text-pink); }
+
+/* ---------- move buttons ---------- */
+.moves { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+
+.move-button {
+  display: grid; justify-items: center; gap: 4px;
+  padding: 12px 12px 8px; width: 118px;
+  background: #fff; border: 2px solid var(--ink); border-radius: 18px;
+  box-shadow: 4px 4px 0 var(--p2);
+  font: 800 .85rem "Nunito", sans-serif; color: var(--ink);
+  cursor: pointer;
+  transition: transform .15s, box-shadow .15s;
+}
+.move-button:hover { transform: translate(-2px, -3px) rotate(-2deg); box-shadow: 7px 7px 0 var(--p1); }
+.move-button:nth-child(2):hover { transform: translate(-2px, -3px) rotate(2deg); }
+.move-button:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--p1); }
+.move-button:focus-visible, .reset-button:focus-visible, .home-button:focus-visible, .back:focus-visible { outline: 3px solid var(--deep); outline-offset: 3px; }
+
+.move-icon { height: 84px; width: 84px; object-fit: contain; }
+
+/* ---------- result area ---------- */
+.stage { margin: 26px 0 6px; min-height: 190px; display: grid; align-content: start; justify-items: center; gap: 10px; }
+
+.versus { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.versus:empty { display: none; }
+.versus .side { display: grid; justify-items: center; gap: 2px; padding: 10px 14px 6px; background: #fff; border-radius: 4px; box-shadow: 0 6px 14px rgba(122, 40, 76, .18); font-family: "Caveat", cursive; font-weight: 700; font-size: 1.35rem; animation: pop .35s ease-out both; }
+.versus .side:nth-child(1) { transform: rotate(-3deg); }
+.versus .side:nth-child(3) { transform: rotate(3deg); animation-delay: .12s; }
+.versus .side img { height: 74px; width: 74px; object-fit: contain; }
+.versus .vs { font-family: "DM Mono", monospace; font-size: .8rem; color: var(--muted); letter-spacing: .1em; }
+@keyframes pop { from { opacity: 0; scale: .6; } to { opacity: 1; scale: 1; } }
+
+.result {
+  margin: 0; padding: 12px 22px; max-width: 100%;
+  font-family: "Caveat", cursive; font-weight: 700; font-size: 1.9rem; line-height: 1.1;
+  background: var(--p5); border: 2px dashed var(--p1); border-radius: 6px; transform: rotate(-1deg);
+}
+.result.win  { background: var(--p1); border-style: solid; border-color: var(--deep); }
+.result.lose { background: #fff; border-color: var(--muted); color: var(--muted); }
+.result.tie  { background: var(--p4); }
+.result.flash { animation: flash .5s; }
+@keyframes flash { 0%, 100% { scale: 1; } 40% { scale: 1.12; } }
+
+/* ---------- scoreboard ---------- */
+.scoreboard { display: flex; justify-content: center; gap: 12px; margin-top: 18px; }
+.tally { min-width: 92px; padding: 8px 10px 6px; background: #fff; border: 2px solid var(--ink); border-radius: 14px; box-shadow: 3px 3px 0 var(--p2); display: grid; }
+.tally b { font-family: "Fraunces", Georgia, serif; font-size: 1.8rem; line-height: 1.1; }
+.tally span { font-family: "DM Mono", monospace; font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.tally.win { background: var(--p4); }
+.score { margin: 12px 0 0; font-family: "DM Mono", monospace; font-size: .75rem; color: var(--muted); }
+
+/* ---------- bottom buttons ---------- */
+.buttons { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+.reset-button, .home-button {
+  font: 800 .92rem "Nunito", sans-serif; color: var(--ink); text-decoration: none; cursor: pointer;
+  padding: 10px 20px; border-radius: 999px; border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--deep); transition: transform .15s, box-shadow .15s;
+}
+.reset-button { background: #fff; }
+.home-button { background: var(--p1); }
+.reset-button:hover, .home-button:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--deep); }
+.reset-button:active, .home-button:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--deep); }
+
+/* ---------- phones ---------- */
+@media (max-width: 520px) {
+  body { padding: 18px 10px; }
+  .game { padding: 30px 14px 24px 38px; box-shadow: 6px 6px 0 var(--p1); }
+  .game::before { left: 26px; }
+  .game::after { left: 5px; }
+  .back { left: 40px; top: 12px; font-size: .72rem; }
+  .moves { gap: 8px; }
+  .move-button { width: 30%; min-width: 92px; padding: 10px 6px 6px; }
+  .move-icon { height: 64px; width: 64px; }
+  .versus .side img { height: 58px; width: 58px; }
+  .result { font-size: 1.6rem; }
+  .scoreboard { gap: 8px; }
+  .tally { min-width: 0; flex: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

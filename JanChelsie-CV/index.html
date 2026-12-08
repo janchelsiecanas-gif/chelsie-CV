@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jan Chelsie C. Cañas | Curriculum Vitae</title>
+  <meta name="description" content="Interactive notebook-style curriculum vitae of Jan Chelsie C. Cañas, BS Information Technology student.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="desk">
+
+  <!-- ===== THE BINDER ===== -->
+  <div class="binder" id="binder">
+    <div class="rings" aria-hidden="true"></div>
+
+    <!-- index tabs -->
+    <nav class="tabs" id="tabs" role="tablist" aria-label="CV sections">
+      <button role="tab" data-page="0" style="--c:#FF8FAB"><span>Profile</span></button>
+      <button role="tab" data-page="1" style="--c:#FAA5BB"><span>Education</span></button>
+      <button role="tab" data-page="2" style="--c:#FFB3C6"><span>Skills</span></button>
+      <button role="tab" data-page="3" style="--c:#FFC2D1"><span>Projects</span></button>
+      <button role="tab" data-page="4" style="--c:#FFE5EC"><span>Contact</span></button>
+    </nav>
+
+    <main class="book" id="book">
+
+      <!-- ===== PAGE 1: PROFILE ===== -->
+      <section class="page" id="profile" data-title="Profile">
+        <span class="stamp">Curriculum Vitae</span>
+
+        <div class="profile-grid">
+          <div class="ig" id="ig">
+            <div class="ig-photo"><img src="images/jan-chelsie.jpg" alt="Portrait of Jan Chelsie C. Cañas" width="900" height="900"></div>
+            <img class="ig-frame" src="images/ig-frame.png" alt="" aria-hidden="true">
+            <button class="ig-like" id="likeBtn" type="button" aria-pressed="false" aria-label="Like this photo"></button>
+            <span class="ig-count" id="likeCount" aria-live="polite">tap the heart</span>
+          </div>
+
+          <div class="intro">
+            <p class="hello">Hello, I'm</p>
+            <h1>Jan Chelsie <span>C. Cañas</span></h1>
+            <p class="typing" aria-live="off">a <strong id="typed"></strong><i class="caret"></i></p>
+            <p class="lead">A 2nd year BS Information Technology student at the University of Northwestern Mindanao who enjoys programming and building small websites.</p>
+            <div class="actions">
+              <button class="btn primary" id="printBtn" type="button">⬇ Download CV (PDF)</button>
+              <a class="btn" href="mailto:Ms.janchelsiecanas17@gmail.com">✉ Email me</a>
+              <button class="btn ghost" type="button" data-copy="Ms.janchelsiecanas17@gmail.com" data-label="email">⧉ Copy email</button>
+            </div>
+          </div>
+        </div>
+
+        <h2 class="h">Personal Data <small>written on my little notepad</small></h2>
+        <div class="notepad">
+          <img src="images/notepad.png" alt="" aria-hidden="true">
+          <dl class="lines">
+            <div><dt>Nationality</dt><dd>Filipino</dd></div>
+            <div><dt>Age</dt><dd><span id="age">19</span> · Female · Single</dd></div>
+            <div><dt>Born</dt><dd>August 22, 2007</dd></div>
+            <div class="nolabel"><dt>Place of birth</dt><dd>Blingkong, Lutayan, Sultan Kudarat</dd></div>
+            <div class="nolabel"><dt>Address</dt><dd>P1, Garang, Tangub City,</dd></div>
+            <div class="cont nolabel"><dt></dt><dd>Misamis Occidental</dd></div>
+            <div><dt>Job status</dt><dd>Unemployed</dd></div>
+          </dl>
+        </div>
+        <img class="melody" src="images/melody.jpg" alt="" aria-hidden="true">
+      </section>
+
+      <!-- ===== PAGE 2: EDUCATION ===== -->
+      <section class="page" id="education" data-title="Education">
+        <span class="stamp">Chapter 02</span>
+        <h2 class="h big">Education <small>my journey so far</small></h2>
+
+        <ol class="timeline">
+          <li class="tl-item now">
+            <time>2025 – 2029</time>
+            <div class="card">
+              <span class="badge">Now · 2nd year</span>
+              <h3>Bachelor of Science in Information Technology</h3>
+              <p>University of Northwestern Mindanao (UNM)<br>Labuyo, Tangub City</p>
+            </div>
+          </li>
+          <li class="tl-item">
+            <time>2023 – 2025</time>
+            <div class="card">
+              <h3>Senior High School</h3>
+              <p>Tangub City National High School<br>Brgy. Mantic, Tangub City</p>
+            </div>
+          </li>
+          <li class="tl-item">
+            <time>2019 – 2023</time>
+            <div class="card">
+              <h3>Junior High School</h3>
+              <p>Tangub City National High School<br>Brgy. Mantic, Tangub City</p>
+            </div>
+          </li>
+          <li class="tl-item">
+            <time>2013 – 2019</time>
+            <div class="card">
+              <h3>Primary (Elementary)</h3>
+              <p>Macanhan Elementary School<br>Macanhan, Carmen, Cagayan de Oro City</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- ===== PAGE 3: SKILLS ===== -->
+      <section class="page" id="skills" data-title="Skills">
+        <span class="stamp">Chapter 03</span>
+        <h2 class="h big">Skills <small>tap a card to flip it</small></h2>
+
+        <div class="skills">
+          <button class="skill" type="button" aria-pressed="false">
+            <span class="face front"><em>01</em><b>Basic Computer Troubleshooting</b></span>
+            <span class="face back">Finding the cause of common computer problems and fixing them step by step.</span>
+          </button>
+          <button class="skill" type="button" aria-pressed="false">
+            <span class="face front"><em>02</em><b>Programming and Coding</b></span>
+            <span class="face back">Writing code to build working programs, like the games and websites in my Projects page.</span>
+          </button>
+          <button class="skill" type="button" aria-pressed="false">
+            <span class="face front"><em>03</em><b>Database Management</b></span>
+            <span class="face back">Organizing, storing and retrieving data so information stays neat and easy to use.</span>
+          </button>
+          <button class="skill" type="button" aria-pressed="false">
+            <span class="face front"><em>04</em><b>Computer Networking</b></span>
+            <span class="face back">Understanding how computers and devices connect and share information.</span>
+          </button>
+        </div>
+
+        <h2 class="h">Tools used in my projects</h2>
+        <div class="chips">
+          <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span>
+        </div>
+      </section>
+
+      <!-- ===== PAGE 4: PROJECTS ===== -->
+      <section class="page" id="projects" data-title="Projects">
+        <span class="stamp">Chapter 04</span>
+        <h2 class="h big">Projects <small>click a card, it opens in a new tab</small></h2>
+
+        <div class="projects">
+          <a class="project" href="projects/rock-paper-scissors/index.html" target="_blank" rel="noopener">
+            <div class="shot"><span class="tape t1"></span><img src="images/thumb-rps.png" alt="Screenshot of the Rock Paper Scissors game" loading="lazy"></div>
+            <div class="info">
+              <span class="no">Project 01</span>
+              <h3>Rock Paper Scissors</h3>
+              <p>A game where you pick rock, paper or scissors and play against the computer. It shows the result and keeps your wins, losses and ties, even after you refresh the page.</p>
+              <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span></div>
+              <span class="open">Play the game ↗</span>
+            </div>
+          </a>
+
+          <a class="project" href="projects/jncrafties/index.html" target="_blank" rel="noopener">
+            <div class="shot"><span class="tape t2"></span><img src="images/thumb-jn.png" alt="Screenshot of the JNCrafties shop website" loading="lazy"></div>
+            <div class="info">
+              <span class="no">Project 02</span>
+              <h3>JNCrafties</h3>
+              <p>A website for a handmade arts and crafts shop. It has a bouquet catalog, a page to customize your own bouquet, and a cart that prepares your order message.</p>
+              <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span></div>
+              <span class="open">Visit the website ↗</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- ===== PAGE 5: CONTACT ===== -->
+      <section class="page" id="contact" data-title="Contact">
+        <span class="stamp">Last page</span>
+        <h2 class="h big">Contact <small>let's get in touch</small></h2>
+
+        <div class="contact-grid">
+          <ul class="reach">
+            <li><b>Phone</b><button type="button" data-copy="09061812349" data-label="number">09061812349</button></li>
+            <li><b>Email</b><button type="button" data-copy="Ms.janchelsiecanas17@gmail.com" data-label="email">Ms.janchelsiecanas17@gmail.com</button></li>
+            <li><b>Address</b><span>P1, Garang, Tangub City, Misamis Occidental</span></li>
+          </ul>
+
+          <form class="note" id="contactForm" novalidate>
+            <span class="tape t1"></span>
+            <label>Your name<input name="name" type="text" autocomplete="name" required></label>
+            <label>Your email<input name="email" type="email" autocomplete="email" required></label>
+            <label>Subject<input name="subject" type="text" required></label>
+            <label>Message<textarea name="message" rows="4" required></textarea></label>
+            <p class="err" id="formErr" role="alert"></p>
+            <button class="btn primary" type="submit">Send note ✉</button>
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- pager -->
+    <div class="pager">
+      <button type="button" id="prev" aria-label="Previous page">← <span id="prevName"></span></button>
+      <span class="count" id="count">Page 1 / 6</span>
+      <button type="button" id="next" aria-label="Next page"><span id="nextName"></span> →</button>
+    </div>
+  </div>
+
+  <!-- ===== DESK TOOLS ===== -->
+  <div class="tools" role="group" aria-label="Appearance">
+    <span>night mode</span>
+    <button class="mode" id="modeBtn" type="button" aria-label="Toggle night mode">☾</button>
+  </div>
+
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

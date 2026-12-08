@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JNCrafties | where petals meet craft</title>
+  <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== MENU ===== -->
+  <div class="nav">
+    <a class="logo" href="#home">🐰 JNCrafties</a>
+    <div>
+      <a href="#catalog">Catalog</a>
+      <a href="#customize">Customize</a>
+      <a href="#cart">🛒<span class="badge" id="cart-count">0</span></a>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- ===== HOME PAGE ===== -->
+    <section id="home" class="page">
+      <div class="banner">
+        <span class="star" style="left: 8%; top: 12%; font-size: 2rem;">✦</span>
+        <span class="star" style="right: 10%; top: 16%; font-size: 2.4rem; animation-delay: 0.8s;">✦</span>
+        <span class="star" style="left: 18%; bottom: 30%; font-size: 1.4rem; animation-delay: 1.4s;">✦</span>
+        <span class="star" style="right: 20%; bottom: 34%; font-size: 1.6rem; animation-delay: 0.4s;">✦</span>
+
+        <div class="bunny">🐰🌷</div>
+        <h1 class="welcome">JNCrafties</h1>
+        <p class="tagline">where petals meet craft</p>
+      </div>
+
+      <p class="about">
+        Welcome to JNCrafties, an arts and crafts shop! We make cute handmade
+        bouquets, crochet flowers and fuzzy wire flowers for birthdays,
+        graduations, anniversaries and every sweet moment. Pick a ready-made
+        bouquet or design your very own.
+      </p>
+
+      <div class="buttons">
+        <a class="button" href="#catalog">💐 Choose a bouquet from our catalog</a>
+        <a class="button button-light" href="#customize">✨ Customize your bouquet</a>
+      </div>
+    </section>
+
+    <!-- ===== CATALOG PAGE ===== -->
+    <section id="catalog" class="page">
+      <h2>Our Catalog</h2>
+      <p class="note">Prices shown are temporary and may change. Orders are sent through our Facebook page. Looking for a money bouquet? Open <a href="#customize">Customize</a>.</p>
+      <div class="grid" id="catalog-grid"></div>
+    </section>
+
+    <!-- ===== CUSTOMIZE PAGE ===== -->
+    <section id="customize" class="page">
+      <h2>Customize Your Bouquet</h2>
+      <p class="note">
+        Pick your flowers, choose a color, set the quantity and tap Add to cart.
+        Prices are per stem, without wrapper. Pick your wrapper in the last tab.
+        Making a money bouquet? Open the Money Bouquet tab, then add flowers
+        from the other tabs.
+      </p>
+      <div class="tabs" id="tabs"></div>
+      <div class="grid" id="flower-grid"></div>
+    </section>
+
+    <!-- ===== CART PAGE ===== -->
+    <section id="cart" class="page">
+      <h2>Your Cart</h2>
+      <div id="cart-list"></div>
+
+      <div class="form">
+        <label>Ribbon color (2 cm)
+          <select id="ribbon" onchange="renderCart()"></select>
+        </label>
+        <label>Card message (optional)
+          <textarea id="message" rows="2" placeholder="Happy birthday!" oninput="renderCart()"></textarea>
+        </label>
+        <label>Your name
+          <input id="customer-name" type="text" oninput="renderCart()">
+        </label>
+        <label>Contact number or Facebook name
+          <input id="customer-contact" type="text" oninput="renderCart()">
+        </label>
+      </div>
+
+      <div class="total" id="total"></div>
+
+      <div class="buttons">
+        <button class="button" onclick="sendOrder()">Send order on Messenger</button>
+      </div>
+
+      <p class="note">
+        Tap the button: your order is copied and our Messenger chat opens.
+        Just paste it and send. If it does not copy, use the text below.
+      </p>
+      <textarea id="order-text" rows="8" readonly></textarea>
+      <div class="buttons">
+        <button class="button button-light button-small" onclick="copyOrder()">Copy order text</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>© JNCrafties · where petals meet craft</footer>
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
